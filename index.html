@@ -1,9 +1,9 @@
 ---
 layout: default
-title: "Self-Hosted LLM Server and Inference API -- Marigold"
-description: "Open source self-hosted LLM server and inference platform. One shared model layer for every AI application, from a laptop to your own cloud account, with OpenAI-compatible endpoints."
-og_description: "Inference stacks done properly: one model layer that every AI application on your machine shares, from a laptop to your own cloud account."
-last_modified_at: 2026-10-01
+title: "Self-Hosted LLM Server and AI Application Runtime -- Marigold"
+description: "Open source self-hosted LLM server and package manager for local AI applications. Applications install by name from registries and share one model cache and one GPU queue, with OpenAI-compatible endpoints."
+og_description: "One model layer, any number of applications: a package manager and runtime for local AI applications, from a laptop to your own cloud account."
+last_modified_at: 2026-11-14
 schema: |
   <script type="application/ld+json">
   {
@@ -20,7 +20,7 @@ schema: |
         "@type": "SoftwareApplication",
         "name": "Marigold",
         "url": "https://marigold.run/",
-        "description": "Self-hosted, open source LLM server and inference API for open-weight models. Runs air-gapped once models are cached. Applications install from registries and share one model cache.",
+        "description": "Self-hosted, open source package manager and runtime for local AI applications. Applications install by name from registries and share one model cache and one GPU queue. OpenAI-compatible chat and embeddings; runs air-gapped once models are cached.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, Docker",
         "license": "https://opensource.org/licenses/MIT",
@@ -50,13 +50,13 @@ schema: |
       <img src="https://img.shields.io/github/v/tag/bayinfosys/marigold" alt="Latest tag" style="vertical-align:middle;">
       &nbsp;Open source &middot; Python &middot; Open-weight models
     </p>
-    <h1 class="slogan">Inference stacks done properly.</h1>
-    <p class="hero-tagline">One model layer for every AI application on your machine.</p>
+    <h1 class="slogan">One model layer. Any number of applications.</h1>
+    <p class="hero-tagline">Marigold is a package manager and runtime for local AI applications.</p>
     <p class="hero-sub">
-      Chat for twenty minutes, walk away, and the same GPU goes back to
-      indexing your documents and photos. Marigold is a self-hosted
-      inference platform: applications share one model cache and one
-      queue instead of each bringing its own model server. Chat and
+      Every local AI tool brings its own model server, its own copy of the
+      weights and its own claim on the GPU. Marigold puts one model layer
+      under all of them. Applications install by name from registries you
+      choose, share one model cache, and queue for the GPU. Chat and
       embeddings on OpenAI-compatible endpoints, image, speech and the
       other model types on a typed API -- on a laptop, a box at home, or
       your own cloud account, air-gapped once models are cached.
@@ -72,10 +72,10 @@ schema: |
 <section class="statement">
   <div class="wrap">
     <p>
-      Runs on infrastructure you control, from a laptop to your own AWS or
-      Azure account. No third-party model provider sits in the path.
-      <strong>The data question is answered by the architecture, not by
-      a contract.</strong>
+      Applications run on infrastructure you control, from a laptop to
+      your own AWS or Azure account, and no third-party model provider
+      sits in the path. <strong>Where your data goes is a property of
+      where Marigold runs.</strong>
       <a href="/data-sovereign.html">Data sovereignty &rarr;</a>
     </p>
   </div>
@@ -83,13 +83,15 @@ schema: |
 
 <section class="pillars">
   <div class="wrap">
-    <h2 class="section-label">Applications, not just endpoints</h2>
+    <h2 class="section-label">Models, applications, registries</h2>
     <div class="pillar-grid">
       <div class="pillar">
         <p class="pillar-num">01</p>
         <h3>Models are the stable layer</h3>
         <p>One shared weight cache, independent of which application is
-        running. Downloaded once, reused by everything that needs it.</p>
+        running. Downloaded once, reused by everything that needs it. A
+        new application costs a download of its code and whatever models
+        it adds.</p>
       </div>
       <div class="pillar">
         <p class="pillar-num">02</p>
@@ -101,13 +103,19 @@ schema: |
       </div>
       <div class="pillar">
         <p class="pillar-num">03</p>
-        <h3>Why this split matters</h3>
-        <p>We've written about this at length: models as a fat protocol,
-        applications as thin clients on top -- the same shape that made
-        early internet protocols durable.
-        <a href="https://www.bayis.co.uk/library/45-fat-protocols-for-ai.html">Read the essay &rarr;</a></p>
+        <h3>Registries are static files</h3>
+        <p>An index, the archives and a catalogue, built with one command
+        and served from GitHub Pages or any web server. Anyone can run
+        one: for the public, for a team, or on an air-gapped network.
+        <a href="/docs/finding.html">Finding applications &rarr;</a></p>
       </div>
     </div>
+    <p class="how-note">
+      Why the split: models as a fat protocol, applications as thin
+      clients on top -- the shape that made early internet protocols
+      durable.
+      <a href="https://www.bayis.co.uk/library/45-fat-protocols-for-ai.html">Read the essay &rarr;</a>
+    </p>
   </div>
 </section>
 
@@ -139,9 +147,9 @@ schema: |
       </div>
     </div>
     <p class="how-note">
-      We are looking for design partners running Marigold in their own
-      cloud accounts.
-      <a href="/pricing.html">Support and design partners &rarr;</a>
+      Bay Information Systems, who build Marigold, help teams deploy it
+      and build applications on it.
+      <a href="/services.html">Services &rarr;</a>
     </p>
   </div>
 </section>
@@ -257,9 +265,9 @@ schema: |
       </div>
     </div>
     <p class="how-note">
-      Marigold (<code>bayis-marigold</code> on PyPI) is a self-hosted
-      inference server. The Marigold depth-estimation model from ETH
-      Zurich is a separate project.
+      Marigold, the self-hosted inference platform
+      (<code>bayis-marigold</code> on PyPI), is unrelated to the Marigold
+      depth-estimation model from ETH Zurich.
     </p>
   </div>
 </section>
@@ -282,6 +290,11 @@ schema: |
         <h4>Ollama alternative</h4>
         <p>Where Marigold and Ollama differ: model types, API surface,
         request handling, and measured throughput.</p>
+      </a>
+      <a class="usecase-card" href="/docs/deployment.html">
+        <h4>Run it for an organisation</h4>
+        <p>Managed Postgres, GPU workers and object storage in your own
+        cloud account, with registries on your own network.</p>
       </a>
     </div>
   </div>

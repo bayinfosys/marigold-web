@@ -24,4 +24,4 @@ columns:
       - { title: vLLM vs Ollama benchmark, url: /blog/llm-providers.html }
       - { title: Data sovereignty, url: /data-sovereign.html }
       - { title: Deployment, url: /docs/deployment.html }
-      - { title: Support and design partners, url: /pricing.html }
+      - { title: Services, url: /services.html }
