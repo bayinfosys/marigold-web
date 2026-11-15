@@ -53,6 +53,15 @@ jobs:
           mv _marigold/docs docs
           mv _marigold/README.md _includes/marigold-readme.md
 
+      # Registries on GitHub for applications.html. On failure the build
+      # goes on with _data/github-repos.json as committed (or none: the
+      # page then says no registries were found).
+      - name: List Marigold registries on GitHub
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/github-repos.py
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/jekyll-build-pages@v1

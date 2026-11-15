@@ -1,0 +1,95 @@
+---
+layout: default
+title: "Applications -- Marigold"
+description: "Marigold applications published on GitHub: registries tagged marigold-registry, read at their latest release."
+permalink: /applications.html
+og_description: "Marigold registries and applications published on GitHub."
+---
+{%- comment -%}
+  Data: _data/github-repos.json, written at build time by
+  scripts/github-repos.py (see .github/workflows/site.yml). Only
+  repositories with status "ok" (released, marigold-registry.toml at the
+  tag) are listed as registries; "unreleased" ones are named below them.
+{%- endcomment -%}
+{%- assign data = site.data["github-repos"] -%}
+{%- assign repos = "" | split: "," -%}
+{%- if data.repositories -%}{%- assign repos = data.repositories -%}{%- endif -%}
+{%- assign registries = repos | where: "status", "ok" -%}
+{%- assign unreleased = repos | where: "status", "unreleased" -%}
+{%- assign app_count = 0 -%}
+{%- for repo in registries -%}{%- assign app_count = app_count | plus: repo.applications.size -%}{%- endfor -%}
+
+<main>
+
+<section class="hero hero--compact">
+  <div class="wrap">
+    <p class="hero-eyebrow">Applications</p>
+    <h1 class="slogan">Applications published on GitHub.</h1>
+    <p class="hero-sub">Public repositories tagged <code>marigold-registry</code>, read at their latest <code>vX.Y.Z</code> tag. To list yours, add the topic to a registry repository and push a release tag. See <a href="/docs/publishing.html">Publishing applications</a>.</p>
+  </div>
+</section>
+
+<section class="usecases">
+  <div class="wrap">
+    <span class="section-label">{{ registries.size }} {% if registries.size == 1 %}registry{% else %}registries{% endif %} &middot; {{ app_count }} {% if app_count == 1 %}application{% else %}applications{% endif %}</span>
+
+    {%- if registries.size == 0 %}
+    <p class="faq-a">No released registries found.</p>
+    {%- endif %}
+
+    {%- for repo in registries %}
+    {%- assign title = repo.registry.title | default: repo.name %}
+    {%- assign summary = repo.registry.description | default: repo.description %}
+    <article class="registry" id="{{ repo.full_name | slugify }}">
+      <h2 class="registry-title">{{ title | xml_escape }}</h2>
+      <p class="registry-meta">
+        <a href="{{ repo.html_url }}">{{ repo.full_name }}</a>
+        &middot; <a href="{{ repo.release.html_url }}">{{ repo.release.tag }}</a>
+        {%- if repo.licence != "" %} &middot; {{ repo.licence }}{% endif %}
+      </p>
+      {%- if summary != "" %}
+      <p class="registry-desc">{{ summary | xml_escape }}</p>
+      {%- endif %}
+
+      <div class="usecase-grid">
+        {%- for app in repo.applications %}
+        <a class="usecase-card" href="{{ app.html_url }}">
+          <h4>{{ app.name | xml_escape }}</h4>
+          <p>{% if app.description != "" %}{{ app.description | xml_escape }}{% else %}No description.{% endif %}</p>
+          <div class="usecase-tags">
+            {%- if app.version != "" %}<span class="tag">{{ app.version }}</span>{% endif %}
+            {%- if app.error %}<span class="tag">unreadable</span>{% endif %}
+          </div>
+        </a>
+        {%- endfor %}
+      </div>
+      {%- if repo.applications.size == 0 %}
+      <p class="faq-a">No applications in this release.</p>
+      {%- endif %}
+
+      <details class="registry-toml">
+        <summary>marigold-registry.toml at {{ repo.release.tag }}</summary>
+        <pre><code>{{ repo.registry_toml | xml_escape }}</code></pre>
+      </details>
+    </article>
+    {%- endfor %}
+
+    {%- if unreleased.size > 0 %}
+    <article class="registry">
+      <h2 class="registry-title">Not yet released</h2>
+      <p class="registry-desc">Tagged repositories with no <code>vX.Y.Z</code> tag yet.</p>
+      <ul class="registry-pending">
+        {%- for repo in unreleased %}
+        <li><a href="{{ repo.html_url }}">{{ repo.full_name }}</a>{% if repo.description != "" %} -- {{ repo.description | xml_escape }}{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </article>
+    {%- endif %}
+
+    {%- if data.generated_at %}
+    <p class="registry-updated">Read from GitHub {{ data.generated_at | date: "%-d %B %Y, %H:%M UTC" }}.</p>
+    {%- endif %}
+  </div>
+</section>
+
+</main>

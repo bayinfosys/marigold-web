@@ -1,0 +1,226 @@
+{
+  "topics": [
+    "marigold-registry"
+  ],
+  "generated_at": "2026-11-15T10:50:02+00:00",
+  "count": 4,
+  "repositories": [
+    {
+      "full_name": "bayinfosys/grasmere-chat",
+      "owner": "bayinfosys",
+      "name": "grasmere-chat",
+      "description": "A marigold application to host the Grasmere British Minority languages model via open web ui.",
+      "html_url": "https://github.com/bayinfosys/grasmere-chat",
+      "homepage": "",
+      "topics": [
+        "marigold",
+        "marigold-registry"
+      ],
+      "stars": 0,
+      "licence": "MIT",
+      "status": "unreleased",
+      "error": null,
+      "version": "",
+      "release": null,
+      "registry_toml": null,
+      "registry": null,
+      "applications": []
+    },
+    {
+      "full_name": "bayinfosys/marigold-application-template",
+      "owner": "bayinfosys",
+      "name": "marigold-application-template",
+      "description": "A template repository for hosting marigold applications.",
+      "html_url": "https://github.com/bayinfosys/marigold-application-template",
+      "homepage": "",
+      "topics": [
+        "marigold",
+        "marigold-application",
+        "marigold-registry"
+      ],
+      "stars": 0,
+      "licence": "MIT",
+      "status": "unreleased",
+      "error": null,
+      "version": "",
+      "release": null,
+      "registry_toml": null,
+      "registry": null,
+      "applications": []
+    },
+    {
+      "full_name": "bayinfosys/marigold-examples",
+      "owner": "bayinfosys",
+      "name": "marigold-examples",
+      "description": "Example application deployments with Marigold self-hosted inference platform",
+      "html_url": "https://github.com/bayinfosys/marigold-examples",
+      "homepage": "https://marigold.run",
+      "topics": [
+        "marigold",
+        "marigold-registry"
+      ],
+      "stars": 0,
+      "licence": "MIT",
+      "status": "ok",
+      "error": null,
+      "version": "0.0.5",
+      "release": {
+        "tag": "v0.0.5",
+        "commit": "ea680c24129f68c4c17d1b4d4085914c545c3b10",
+        "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5",
+        "github_release": null,
+        "signature": null
+      },
+      "registry_toml": "[registry]\ntitle = \"Marigold examples\"\ndescription = \"Example applications for Marigold: platform tests, benchmarks and small applications.\"\n\n[registry.urls]\nsource = \"https://github.com/bayinfosys/marigold-examples\"\nmaintainer = \"https://www.bayis.co.uk\"\n",
+      "registry": {
+        "title": "Marigold examples",
+        "description": "Example applications for Marigold: platform tests, benchmarks and small applications.",
+        "urls": {
+          "source": "https://github.com/bayinfosys/marigold-examples",
+          "maintainer": "https://www.bayis.co.uk"
+        }
+      },
+      "applications": [
+        {
+          "path": "benchmark-image-gen",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/benchmark-image-gen",
+          "name": "benchmark-image-gen",
+          "version": "0.1.0",
+          "description": "",
+          "manifest": {
+            "application": {
+              "name": "benchmark-image-gen",
+              "version": "0.1.0",
+              "models_yaml": [
+                "models.yaml"
+              ]
+            }
+          },
+          "error": null
+        },
+        {
+          "path": "benchmark-llm",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/benchmark-llm",
+          "name": "benchmark-llm",
+          "version": "0.1.0",
+          "description": "",
+          "manifest": {
+            "application": {
+              "name": "benchmark-llm",
+              "version": "0.1.0",
+              "models_yaml": [
+                "models.yaml"
+              ]
+            }
+          },
+          "error": null
+        },
+        {
+          "path": "benchmark-vid-gen",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/benchmark-vid-gen",
+          "name": "benchmark-vid-gen",
+          "version": "0.1.0",
+          "description": "",
+          "manifest": {
+            "application": {
+              "name": "benchmark-vid-gen",
+              "version": "0.1.0",
+              "models_yaml": [
+                "models.yaml"
+              ]
+            }
+          },
+          "error": null
+        },
+        {
+          "path": "chat",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/chat",
+          "name": "chat",
+          "version": "0.1.0",
+          "description": "",
+          "manifest": {
+            "application": {
+              "name": "chat",
+              "version": "0.1.0",
+              "models_yaml": [
+                "models.yaml"
+              ],
+              "compose_files": [
+                "webui"
+              ]
+            }
+          },
+          "error": null
+        },
+        {
+          "path": "platform-test",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/platform-test",
+          "name": "platform-test",
+          "version": "0.1.0",
+          "description": "",
+          "manifest": {
+            "application": {
+              "name": "platform-test",
+              "version": "0.1.0",
+              "models_yaml": [
+                "models.yaml"
+              ],
+              "compose_files": [
+                "gpu"
+              ]
+            },
+            "execution": {
+              "name": "platform-test",
+              "command": [
+                "python",
+                "run.py"
+              ]
+            }
+          },
+          "error": null
+        },
+        {
+          "path": "simple-rag",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/simple-rag",
+          "name": "simple-rag",
+          "version": "0.1.0",
+          "description": "",
+          "manifest": {
+            "application": {
+              "name": "simple-rag",
+              "version": "0.1.0",
+              "models_yaml": [
+                "models.yaml"
+              ]
+            },
+            "environment": {
+              "RAG_EMBEDDING_MODEL": "sentence-transformers/all-minilm-l6-v2"
+            }
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "full_name": "bayinfosys/marigold-standard-library",
+      "owner": "bayinfosys",
+      "name": "marigold-standard-library",
+      "description": "A set of machine learning design pattern primitives for building marigold applications. Including: RAG, chat, classifiers, etc.",
+      "html_url": "https://github.com/bayinfosys/marigold-standard-library",
+      "homepage": "",
+      "topics": [
+        "marigold",
+        "marigold-registry"
+      ],
+      "stars": 0,
+      "licence": "MIT",
+      "status": "unreleased",
+      "error": null,
+      "version": "",
+      "release": null,
+      "registry_toml": null,
+      "registry": null,
+      "applications": []
+    }
+  ]
+}

@@ -1031,3 +1031,58 @@ nav a.cta-sm {
   .doc-grid { grid-template-columns: 1fr; gap: 0; }
   .doc-nav { position: static; padding-bottom: 0; }
 }
+
+/* REGISTRIES -- applications.html, from _data/github-repos.json */
+
+.registry { margin-bottom: var(--gap); }
+
+.registry-title {
+  font-size: 1.4rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.registry-meta {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.75rem;
+}
+
+.registry-meta a { color: var(--ink-mid); }
+
+.registry-desc {
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+.registry .usecase-grid { margin-top: 1.5rem; }
+
+.registry-toml { margin-top: 1.25rem; }
+
+.registry-toml summary {
+  cursor: pointer;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.75rem;
+}
+
+.registry-pending {
+  list-style: none;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+  line-height: 1.6;
+}
+
+.registry-pending li { padding: 0.3rem 0; border-bottom: 1px solid var(--rule); }
+
+.registry-updated {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}

@@ -5,6 +5,7 @@ columns:
       - { title: Home, url: / }
       - { title: About, url: /about.html }
       - { title: Documentation, url: /docs/ }
+      - { title: Applications, url: /applications.html }
       - { title: Tutorials, url: /tutorials.html }
       - { title: The Build Log, url: /blog.html }
 
