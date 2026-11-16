@@ -25,7 +25,7 @@ og_description: "Marigold registries and applications published on GitHub."
   <div class="wrap">
     <p class="hero-eyebrow">Applications</p>
     <h1 class="slogan">Applications published on GitHub.</h1>
-    <p class="hero-sub">Public repositories tagged <code>marigold-registry</code>, read at their latest <code>vX.Y.Z</code> tag. To list yours, add the topic to a registry repository and push a release tag. See <a href="/docs/publishing.html">Publishing applications</a>.</p>
+    <p class="hero-sub">Public repositories tagged <code>marigold-registry</code>, read at their latest <code>vX.Y.Z</code> tag. To list yours, add the topic to a registry repository and push a release tag. Anyone can add the topic; a listing is not a recommendation. See <a href="/docs/publishing.html">Publishing applications</a>.</p>
   </div>
 </section>
 
@@ -57,7 +57,6 @@ og_description: "Marigold registries and applications published on GitHub."
           <h4>{{ app.name | xml_escape }}</h4>
           <p>{% if app.description != "" %}{{ app.description | xml_escape }}{% else %}No description.{% endif %}</p>
           <div class="usecase-tags">
-            {%- if app.version != "" %}<span class="tag">{{ app.version }}</span>{% endif %}
             {%- if app.error %}<span class="tag">unreadable</span>{% endif %}
           </div>
         </a>

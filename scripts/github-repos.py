@@ -4,8 +4,10 @@ Searches GitHub for public, non-archived repositories carrying a topic
 (any owner). For each one, takes the latest release (the highest vX.Y.Z
 tag; pushing a v* tag is what publishes a registry), reads
 marigold-registry.toml at that tag, and finds the applications the way
-`marigold registry build` does: every directory holding marigold.toml,
-at any depth, hidden directories excluded.
+`marigold registry build` does: <root>/<name>/marigold.toml, one level
+below the root, hidden directories excluded. A marigold.toml at any
+other depth fails the build, so it makes the repository an error here.
+An application's version is the registry tag.
 Writes _data/github-repos.json for the Jekyll listing page.
 
   python scripts/github-repos.py
@@ -163,15 +165,26 @@ def tree_paths(clone_url, tag):
 
 
 def application_paths(paths):
-    """Directories holding marigold.toml, as `marigold registry build` finds them."""
+    """Application directories, as `marigold registry build` finds them.
+
+    Applications sit one level below the root: <root>/<name>/marigold.toml.
+    Hidden directories are skipped. A marigold.toml deeper than that is an
+    error (the build rejects it); one at the root is the registry's own
+    business and is ignored, as the build does.
+    """
     found = []
     for p in paths:
         parts = p.split("/")
-        if len(parts) < 2 or parts[-1] != APPLICATION_FILE:
-            continue  # the root is the registry, not an application
+        if parts[-1] != APPLICATION_FILE or len(parts) < 2:
+            continue
         if any(d.startswith(".") for d in parts[:-1]):
             continue
-        found.append("/".join(parts[:-1]))
+        if len(parts) > 2:
+            raise ValueError(
+                f"{p}: applications sit one level below the registry root, "
+                f"as <root>/<name>/{APPLICATION_FILE}"
+            )
+        found.append(parts[0])
     return sorted(found)
 
 
@@ -181,8 +194,7 @@ def application(full_name, tag, html_url, path):
     app = {
         "path": path,
         "html_url": f"{html_url}/tree/{tag}/{path}",
-        "name": path.rsplit("/", 1)[-1],
-        "version": "",
+        "name": path,
         "description": "",
         "manifest": None,
         "error": None,
@@ -196,7 +208,6 @@ def application(full_name, tag, html_url, path):
     section = manifest.get("application") or {}
     app.update(
         name=section.get("name") or app["name"],
-        version=str(section.get("version") or ""),
         description=section.get("description") or "",
         manifest=manifest,
     )
