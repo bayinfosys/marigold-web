@@ -2,7 +2,7 @@
   "topics": [
     "marigold-registry"
   ],
-  "generated_at": "2026-11-15T10:50:02+00:00",
+  "generated_at": "2026-11-16T23:32:53+00:00",
   "count": 4,
   "repositories": [
     {
@@ -63,34 +63,34 @@
       "licence": "MIT",
       "status": "ok",
       "error": null,
-      "version": "0.0.5",
+      "version": "0.0.6",
       "release": {
-        "tag": "v0.0.5",
-        "commit": "ea680c24129f68c4c17d1b4d4085914c545c3b10",
-        "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5",
+        "tag": "v0.0.6",
+        "commit": "dda242bf6dcee1af28f3a675bb688f2ce630c84e",
+        "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.6",
         "github_release": null,
         "signature": null
       },
-      "registry_toml": "[registry]\ntitle = \"Marigold examples\"\ndescription = \"Example applications for Marigold: platform tests, benchmarks and small applications.\"\n\n[registry.urls]\nsource = \"https://github.com/bayinfosys/marigold-examples\"\nmaintainer = \"https://www.bayis.co.uk\"\n",
+      "registry_toml": "[registry]\ntitle = \"Marigold examples\"\ndescription = \"Example applications for Marigold: platform tests, benchmarks and small applications.\"\n\n[registry.urls]\nsource = \"https://examples.marigold.run\"\nmaintainer = \"https://www.bayis.co.uk\"\n",
       "registry": {
         "title": "Marigold examples",
         "description": "Example applications for Marigold: platform tests, benchmarks and small applications.",
         "urls": {
-          "source": "https://github.com/bayinfosys/marigold-examples",
+          "source": "https://examples.marigold.run",
           "maintainer": "https://www.bayis.co.uk"
         }
       },
       "applications": [
         {
           "path": "benchmark-image-gen",
-          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/benchmark-image-gen",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.6/benchmark-image-gen",
           "name": "benchmark-image-gen",
-          "version": "0.1.0",
-          "description": "",
+          "description": "Time, VRAM and power per image for every txt2img model, across prompts and settings.",
           "manifest": {
             "application": {
               "name": "benchmark-image-gen",
               "version": "0.1.0",
+              "description": "Time, VRAM and power per image for every txt2img model, across prompts and settings.",
               "models_yaml": [
                 "models.yaml"
               ]
@@ -100,14 +100,14 @@
         },
         {
           "path": "benchmark-llm",
-          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/benchmark-llm",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.6/benchmark-llm",
           "name": "benchmark-llm",
-          "version": "0.1.0",
-          "description": "",
+          "description": "Time, tokens, VRAM and power per response for every instruct model in a deployment.",
           "manifest": {
             "application": {
               "name": "benchmark-llm",
               "version": "0.1.0",
+              "description": "Time, tokens, VRAM and power per response for every instruct model in a deployment.",
               "models_yaml": [
                 "models.yaml"
               ]
@@ -117,14 +117,14 @@
         },
         {
           "path": "benchmark-vid-gen",
-          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/benchmark-vid-gen",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.6/benchmark-vid-gen",
           "name": "benchmark-vid-gen",
-          "version": "0.1.0",
-          "description": "",
+          "description": "Time, VRAM and power per clip for every txt2vid model.",
           "manifest": {
             "application": {
               "name": "benchmark-vid-gen",
               "version": "0.1.0",
+              "description": "Time, VRAM and power per clip for every txt2vid model.",
               "models_yaml": [
                 "models.yaml"
               ]
@@ -134,14 +134,14 @@
         },
         {
           "path": "chat",
-          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/chat",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.6/chat",
           "name": "chat",
-          "version": "0.1.0",
-          "description": "",
+          "description": "A chat interface over a local instruct model, through Open WebUI.",
           "manifest": {
             "application": {
               "name": "chat",
               "version": "0.1.0",
+              "description": "A chat interface over a local instruct model, through Open WebUI.",
               "models_yaml": [
                 "models.yaml"
               ],
@@ -153,15 +153,15 @@
           "error": null
         },
         {
-          "path": "platform-test",
-          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/platform-test",
-          "name": "platform-test",
-          "version": "0.1.0",
-          "description": "",
+          "path": "control-plane-test",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.6/control-plane-test",
+          "name": "control-plane-test",
+          "description": "Checks the platform itself: the API, the catalogue, the job queue and the database behind them.",
           "manifest": {
             "application": {
-              "name": "platform-test",
+              "name": "control-plane-test",
               "version": "0.1.0",
+              "description": "Checks the platform itself: the API, the catalogue, the job queue and the database behind them.",
               "models_yaml": [
                 "models.yaml"
               ],
@@ -170,7 +170,7 @@
               ]
             },
             "execution": {
-              "name": "platform-test",
+              "name": "control-plane-test",
               "command": [
                 "python",
                 "run.py"
@@ -181,14 +181,14 @@
         },
         {
           "path": "simple-rag",
-          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.5/simple-rag",
+          "html_url": "https://github.com/bayinfosys/marigold-examples/tree/v0.0.6/simple-rag",
           "name": "simple-rag",
-          "version": "0.1.0",
-          "description": "",
+          "description": "Question answering over your own documents, with a test that proves retrieval is happening.",
           "manifest": {
             "application": {
               "name": "simple-rag",
               "version": "0.1.0",
+              "description": "Question answering over your own documents, with a test that proves retrieval is happening.",
               "models_yaml": [
                 "models.yaml"
               ]
