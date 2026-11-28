@@ -1,9 +1,9 @@
 ---
 layout: default
-title: "Data Sovereignty and Self-Hosted AI Inference -- Marigold"
-description: "Why running inference on infrastructure you control -- a laptop, a server, or your own AWS or Azure account -- resolves regulatory, exposure and training-reappearance risk at the architecture level."
+title: "Self-Hosted Private Inference and Data Sovereignty -- Marigold"
+description: "Private inference on infrastructure you control, from a laptop to your own AWS or Azure account. Removes regulatory, exposure and training risk by design."
 canonical: "https://marigold.run/data-sovereign.html"
-og_title: "Data Sovereignty -- Marigold"
+og_title: "Private Inference and Data Sovereignty -- Marigold"
 og_description: "Self-hosted inference removes regulatory, exposure, and training-reappearance risk by construction, not by policy."
 schema: |
   <script type="application/ld+json">
@@ -37,6 +37,11 @@ schema: |
         },
         {
           "@type": "Question",
+          "name": "How does this compare with private inference from an AI API provider?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Providers such as OpenAI, with the Private Inference preview announced at DevDay 2026, run the model on their own hardware inside a confidential-computing enclave, so prompts and responses are protected while they are processed. The data still leaves your network, and the guarantee rests on the provider's hardware attestation and controls. Self-hosted inference never sends the data anywhere, so there is nothing to attest. The trade-off is model choice: a provider serves its own frontier models; Marigold runs open-weight models." }
+        },
+        {
+          "@type": "Question",
           "name": "Is self-hosting alone enough to be GDPR compliant?",
           "acceptedAnswer": { "@type": "Answer", "text": "It resolves the cross-border transfer and third-party processor questions, which are usually the hardest part. It does not by itself make every use of personal data lawful -- that still depends on your legal basis, retention practice, and sector rules. Marigold does not provide legal advice." }
         },
@@ -55,7 +60,7 @@ schema: |
 
 <section class="hero">
   <div class="wrap">
-    <p class="hero-eyebrow">Data sovereignty</p>
+    <p class="hero-eyebrow">Private inference and data sovereignty</p>
     <h1 class="slogan">Your data never leaves infrastructure you control.</h1>
     <p class="hero-tagline">Not a policy commitment. An architectural fact.</p>
     <p class="hero-sub">
@@ -119,7 +124,7 @@ schema: |
 
 <section id="compare">
   <div class="wrap">
-    <h2 class="section-label">What actually leaves the building</h2>
+    <h2 class="section-label">Private inference: what actually leaves the building</h2>
     <table class="compare-table">
       <thead>
         <tr>
@@ -264,6 +269,21 @@ schema: |
           Blob Storage, all in your own account. Applications do not change
           between a laptop and a cloud account; only the system
           configuration does. See <a href="/docs/deployment.html">Deployment</a>.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">How does this compare with private inference from an AI API provider?</p>
+        <p class="faq-a">
+          Providers such as OpenAI, with the Private Inference preview
+          announced at DevDay 2026, run the model on their own hardware
+          inside a confidential-computing enclave, so prompts and responses
+          are protected while they are processed. The data still leaves your
+          network, and the guarantee rests on the provider's hardware
+          attestation and controls. Self-hosted inference never sends the
+          data anywhere, so there is nothing to attest. The trade-off is
+          model choice: a provider serves its own frontier models; Marigold
+          runs open-weight models.
         </p>
       </div>
 

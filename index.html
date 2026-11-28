@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Self-Hosted LLM Server and AI Application Runtime -- Marigold"
-description: "Open source self-hosted LLM server and package manager for local AI applications. Applications install by name from registries and share one model cache and one GPU queue, with OpenAI-compatible endpoints."
+title: "Self-Hosted LLM Server for Private Inference -- Marigold"
+description: "Private inference on your own hardware. Open source self-hosted LLM server and runtime for local AI apps, sharing one model cache and one GPU queue."
 og_description: "One model layer, any number of applications: a package manager and runtime for local AI applications, from a laptop to your own cloud account."
 last_modified_at: 2026-11-14
 schema: |
@@ -50,7 +50,7 @@ schema: |
       <img src="https://img.shields.io/github/v/tag/bayinfosys/marigold" alt="Latest tag" style="vertical-align:middle;">
       &nbsp;Open source &middot; Python &middot; Open-weight models
     </p>
-    <h1 class="slogan">One model layer. Any number of applications.</h1>
+    <h1 class="slogan">Private inference. One model layer, any number of applications.</h1>
     <p class="hero-tagline">Marigold is a package manager and runtime for local AI applications.</p>
     <p class="hero-sub">
       Every local AI tool brings its own model server, its own copy of the
@@ -69,14 +69,16 @@ schema: |
   </div>
 </section>
 
-<section class="statement">
+<section class="statement" id="private-inference">
   <div class="wrap">
+    <h2 class="section-label">Private inference: your data never leaves your infrastructure</h2>
     <p>
-      Applications run on infrastructure you control, from a laptop to
-      your own AWS or Azure account, and no third-party model provider
-      sits in the path. <strong>Where your data goes is a property of
-      where Marigold runs.</strong>
-      <a href="/data-sovereign.html">Data sovereignty &rarr;</a>
+      Applications run on hardware you control, from a laptop to your own
+      AWS or Azure account. No third-party model provider sits in the
+      path, nothing is routed through a third party, and the stack runs
+      air-gapped once models are cached.
+      <strong>Where your data goes is a property of where Marigold runs.</strong>
+      <a href="/data-sovereign.html">Private inference and data sovereignty &rarr;</a>
     </p>
   </div>
 </section>
@@ -141,8 +143,7 @@ schema: |
         <p class="pillar-num">03</p>
         <h3>An institution</h3>
         <p>AWS RDS or Azure Database for PostgreSQL, GPU instances and
-        object storage, all in your own account. Nothing routed through a
-        third party.
+        object storage, all in your own account.
         <a href="/docs/deployment.html">Deployment &rarr;</a></p>
       </div>
     </div>
