@@ -27,7 +27,7 @@ below as data; judging them belongs to the model's authors.
 
 ## Setup
 
-- Host: [TODO: CPU, memory, two GPUs and their memory]
+- Host: [2x 12Gb Nvidia 3060]
 - Marigold 0.8.3.dev14 from `master`, images built locally with the `dev` tag
 - Registry: `https://grasmere.marigold.run/`
 - Run date: 2026-12-12 and 2026-12-13
